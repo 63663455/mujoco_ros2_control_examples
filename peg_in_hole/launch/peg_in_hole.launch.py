@@ -72,17 +72,16 @@ def generate_launch_description():
         "ros2_controllers.yaml",
     )
 
-    node_mujoco_ros2_control = Node(
-        package='mujoco_ros2_control',
-        executable='mujoco_ros2_control',
-        output='screen',
+    ros2_control_node = Node(
+        package="mujoco_ros2_control",
+        executable="ros2_control_node",
+        output="both",
         parameters=[
             moveit_config.robot_description,
             ros2_controllers_path,
-            {'mujoco_model_path':os.path.join(get_package_share_directory('panda_mujoco'), 'franka_emika_panda', 'scene.xml')},
             {"use_sim_time": True}
-        ]
-    )
+    ],
+)
 
     joint_state_broadcaster_spawner = Node(
         package="controller_manager",
@@ -122,7 +121,7 @@ def generate_launch_description():
         [
             RegisterEventHandler(
                 event_handler=OnProcessStart(
-                    target_action=node_mujoco_ros2_control,
+                    target_action=ros2_control_node,
                     on_start=[joint_state_broadcaster_spawner],
                 )
             ),
@@ -141,7 +140,7 @@ def generate_launch_description():
             world2robot_tf_node,
             robot_state_publisher,
             move_group_node,
-            node_mujoco_ros2_control,
+            ros2_control_node,
             controller_node
         ]
     )

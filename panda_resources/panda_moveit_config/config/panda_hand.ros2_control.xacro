@@ -13,7 +13,8 @@
                     <param name="joint_states_topic">/isaac_joint_states</param>
                 </xacro:if>
                 <xacro:if value="${ros2_control_hardware_type == 'mujoco'}">
-                    <plugin>mujoco_ros2_control/MujocoSystem</plugin>
+                    <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+                    <param name="mujoco_model">$(find panda_mujoco)/franka_emika_panda/scene.xml</param>
                 </xacro:if>
             </hardware>
             <joint name="panda_finger_joint1">
@@ -22,7 +23,7 @@
                   <param name="position_ki">1</param>
                   <param name="position_kd">100</param>
                   <param name="position_i_max">10000</param>
-                  <command_interface name="position_pid"/>
+                  <command_interface name="position"/>
                 </xacro:if>
                 <xacro:unless value="${ros2_control_hardware_type == 'mujoco'}">
                   <command_interface name="position"/>
@@ -37,16 +38,6 @@
             <joint name="panda_finger_joint2">
                 <param name="mimic">panda_finger_joint1</param>
                 <param name="multiplier">1</param>
-                <xacro:if value="${ros2_control_hardware_type == 'mujoco'}">
-                  <param name="position_kp">3000</param>
-                  <param name="position_ki">1</param>
-                  <param name="position_kd">100</param>
-                  <param name="position_i_max">10000</param>
-                  <command_interface name="position_pid"/>
-                </xacro:if>
-                <xacro:unless value="${ros2_control_hardware_type == 'mujoco'}">
-                  <command_interface name="position"/>
-                </xacro:unless>
                 <state_interface name="position">
                   <param name="initial_value">0.0</param>
                 </state_interface>
