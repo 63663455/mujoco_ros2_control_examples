@@ -31,7 +31,8 @@ MoveIt 2：ros-humble-moveit
     下载并配置 MuJoCo
     从 MuJoCo Releases 页面下载 Linux 版本（例如 mujoco-3.3.7-linux-x86_64.tar.gz），解压后将 mujoco-3.3.7 目录重命名为 mojoco，放到用户主目录下，即 ~/mojoco。
     在 ~/.bashrc 中设置环境变量：
-    echo 'export MUJOCO_DIR=HOME/mojoco′>> /.bashrcsource /.bashrcMUJOCODIR是编译和运行时定位MuJoCo库的关键变量。设置后可用lsHOME/mojoco′>> /.bashrcsource /.bashrcMUJOCOD​IR是编译和运行时定位MuJoCo库的关键变量。设置后可用lsMUJOCO_DIR 确认目录内容（应包含 bin、lib、include 等）。
+    echo 'export MUJOCO_DIR=HOME/mojoco′>> ~/.bashrc
+    source ~/.bashrc
 
 编译工作空间
 
@@ -49,7 +50,7 @@ MoveIt 2：ros-humble-moveit
     编译
     cd ~/test_worspace
     source /opt/ros/humble/setup.bash
-    export MUJOCO_DIR=
+    colcon build --symlink-install
     根据实际路径调整建议全量编译。如果只编译部分包，可能被遗漏，导致启动时
     (find panda_mujoco) 失败。
     编译完成后 source 工作空间：
