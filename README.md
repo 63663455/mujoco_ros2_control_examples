@@ -1,7 +1,7 @@
 mujoco_ros2_control_examples (Humble + 官方 MuJoCo ros2_control)
 
 <p align="center">
-  <img src="assets/demo.gif" alt="MuJoCo Peg-in-Hole simulation demo" width="720">
+  <img src="asset/demo.gif" alt="MuJoCo Peg-in-Hole simulation demo" width="720">
 </p>
 
 基于 mujoco_ros2_control_examples 的 Panda Peg-in-Hole 示例，已将底层仿真接口替换为 ROS 官方维护的 ros-controls/mujoco_ros2_control，在 Ubuntu 22.04 + ROS 2 Humble 下验证通过，MuJoCo 窗口的 GUI 功能（Tab 切换面板、关节坐标系显示等）正常可用。
