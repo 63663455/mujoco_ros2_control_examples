@@ -45,7 +45,7 @@ private:
     static constexpr double APPROACH_Z = 0.450;       // 安全高度（起点/终点上方）
     static constexpr double GRASP_Z_OFFSET = 0.025;   // 抓取时在 cup_center_z 上再下降的余量
     static constexpr double GRIPPER_OPEN_CMD = 255.0;
-    static constexpr double GRIPPER_CLOSE_CMD = 100.0;
+    static constexpr double GRIPPER_CLOSE_CMD = 80.0;
 
     // ================== 工具：规划并执行 ==================
     bool planAndExecute(const std::shared_ptr<MoveGroup>& arm,
