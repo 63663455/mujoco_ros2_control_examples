@@ -29,8 +29,16 @@ set(THIS_PACKAGE_DEPENDS
 add_executable(controller src/controller.cpp)
 ament_target_dependencies(controller  ${THIS_PACKAGE_DEPENDS})
 
+add_executable(controller_pick_place_cup src/controller_pick_place_cup_by_pilz.cpp)
+ament_target_dependencies(controller_pick_place_cup  ${THIS_PACKAGE_DEPENDS})
+
 install(TARGETS
   controller
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(TARGETS
+  controller_pick_place_cup
   DESTINATION lib/${PROJECT_NAME}
 )
 

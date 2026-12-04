@@ -1,0 +1,41 @@
+<mujoco model="panda scene">
+  <include file="panda_no_peg_in_hand.xml"/>
+
+  <statistic center="0.3 0 0.4" extent="1"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- 水杯：圆柱体 + 杯底，用于 Franka 夹爪抓取演示 -->
+    <body name="cup" pos="0.5 0 0.1435">  <!-- 初始位置：机械臂前方桌面上方 -->
+        <freejoint name="cup_free_joint"/>  <!-- 允许杯子被抓起后自由运动 -->
+
+        <!-- 杯身（碰撞+视觉合一） -->
+        <geom name="cup_body" type="cylinder" size="0.035 0.06" 
+              rgba="0.9 0.9 0.95 1" mass="0.15"
+              friction="1.0 0.05 0.001"/>  <!-- 摩擦：滑动、扭转、滚动 -->
+
+        <!-- 杯底加厚，增加底部碰撞稳定性 -->
+        <geom name="cup_bottom" type="cylinder" size="0.035 0.005" pos="0 0 -0.055"
+              rgba="0.8 0.8 0.85 1" mass="0.03" friction="1.0 0.05 0.001"/>
+
+        <!-- 杯口边缘：可选，用于防止夹爪滑脱 -->
+        <geom name="cup_rim" type="cylinder" size="0.036 0.003" pos="0 0 0.06"
+              rgba="0.7 0.7 0.75 1" mass="0.01" friction="1.2 0.05 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

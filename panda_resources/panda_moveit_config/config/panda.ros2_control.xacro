@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:macro name="panda_ros2_control" params="name initial_positions_file ros2_control_hardware_type">
+    <xacro:macro name="panda_ros2_control" params="name initial_positions_file ros2_control_hardware_type mujoco_scene_file:='scene.xml'">
         <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
 
         <ros2_control name="${name}" type="system">
@@ -21,7 +21,7 @@
                 <xacro:if value="${ros2_control_hardware_type == 'mujoco'}">
                     <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
                     <!-- 请将这里的包名和相对路径改成你工程里实际的 scene.xml 路径 -->
-                    <param name="mujoco_model">$(find panda_mujoco)/franka_emika_panda/scene.xml</param>
+                    <param name="mujoco_model">$(find panda_mujoco)/franka_emika_panda/${mujoco_scene_file}</param>
                 </xacro:if>
             </hardware>
             <joint name="panda_joint1">
